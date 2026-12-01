@@ -1,0 +1,9 @@
+{
+  "name": "random-asset-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/generate-list.js"
+  }
+}
