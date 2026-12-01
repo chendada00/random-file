@@ -4,6 +4,18 @@ import path from 'node:path';
 const ASSETS_DIR = path.resolve('assets');
 const OUTPUT_FILE = path.join(ASSETS_DIR, 'list.json');
 
+// 同步静态资源至 Vercel 输出目录
+const PUBLIC_ASSETS_DIR = path.resolve('public/assets');
+
+fs.rmSync(PUBLIC_ASSETS_DIR, { recursive: true, force: true });
+fs.mkdirSync(PUBLIC_ASSETS_DIR, { recursive: true });
+
+fs.cpSync(ASSETS_DIR, PUBLIC_ASSETS_DIR, {
+  recursive: true
+});
+
+console.log('Copied assets to public/assets');
+
 function scan(dir) {
   const result = {};
   const entries = fs.readdirSync(dir, { withFileTypes: true });
